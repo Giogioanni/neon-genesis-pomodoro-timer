@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateVolume() {
     lofiMusic.volume = volumeSlider.value / 100;
+    volumeSlider.style.setProperty('--fill', `${volumeSlider.value}%`);
   }
 
   updateVolume();

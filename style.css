@@ -199,8 +199,31 @@ button:hover {
 #volume {
   width: 90px;
   margin: 0;
-  accent-color: #0ff;
+  height: 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 3px;
+  background: linear-gradient(to right, #0ff var(--fill, 45%), #444 var(--fill, 45%));
   cursor: pointer;
+}
+
+#volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #7970a3;
+}
+
+#volume::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #7970a3;
 }
 
 #music-toggle {
