@@ -35,7 +35,7 @@ body {
 .container {
   background: rgba(126, 116, 173, 0.184);
   border-radius: 15px;
-  padding: 40px;
+  padding: 40px 40px 75px;
   margin: 20px auto;
   width: 70%;
   max-width: 700px;
@@ -189,9 +189,18 @@ button:hover {
 }
 
 #music-control {
+  display: flex;
+  align-items: center;
   position: absolute;
   bottom: 20px;
   left: 20px;
+}
+
+#volume {
+  width: 90px;
+  margin: 0;
+  accent-color: #0ff;
+  cursor: pointer;
 }
 
 #music-toggle {
@@ -309,8 +318,8 @@ button:hover {
   }
 
   .container {
-    padding: 20px 40px 40px;
-    margin: 15px auto;
+    padding: 5px 40px 70px;
+    margin: 10px auto;
   }
 }
 
@@ -332,6 +341,6 @@ button:hover {
   }
 
   .credits {
-    max-width: 60%;
+    max-width: 45%;
   }
 }

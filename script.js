@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const celebration = document.getElementById('celebration');
   const musicToggle = document.getElementById('music-toggle');
   const musicIcon = musicToggle.querySelector('i');
+  const volumeSlider = document.getElementById('volume');
   const lofiMusic = document.getElementById('lofi-music');
   
   let countdown;
@@ -27,7 +28,12 @@ document.addEventListener('DOMContentLoaded', () => {
   let musicInitiated = false;
   let musicStarting = false;
 
-  lofiMusic.volume = 0.45;
+  function updateVolume() {
+    lofiMusic.volume = volumeSlider.value / 100;
+  }
+
+  updateVolume();
+  volumeSlider.addEventListener('input', updateVolume);
 
   function initiateMusic() {
     if (!musicInitiated && !musicStarting) {
