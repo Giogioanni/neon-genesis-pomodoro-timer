@@ -14,7 +14,9 @@ A stylish Pomodoro timer with Neon Genesis Evangelion theme, featuring:
 - Double-click the timer to edit time
 - Click anywhere on the page to play background music
 - Music toggle button in the bottom left corner
-- Visual celebration when the timer completes
+- Visual celebration and a chime when the timer completes
+- Focus and break rounds, with a long break after 4 rounds
+- Skip button to jump to the next session
 
 ## Technologies Used
 

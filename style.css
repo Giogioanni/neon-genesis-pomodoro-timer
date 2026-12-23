@@ -78,6 +78,10 @@ h1 {
     0 0 10px #7e74ad;
 }
 
+#phase {
+  font-size: 1.2em;
+}
+
 #timer {
   font-size: 5em; 
   font-weight: bold;
