@@ -68,17 +68,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function pageClickHandler(event) {
-    if (!event.target.closest('#music-toggle') && !event.target.closest('#timer')) {
+    if (!event.target.closest('#music-toggle') && !event.target.closest('#timer, .timer-edit')) {
       initiateMusic();
     }
   }
 
   document.addEventListener('click', pageClickHandler);
   
-  timer.addEventListener('dblclick', function(event) {
-    event.stopPropagation();
-    
-    if (isRunning) return;
+  timer.addEventListener('click', function() {
+    if (isRunning) stopTimer();
+    if (timer.classList.contains('hidden')) return;
     
     const secondsLeft = getSecondsLeft();
     
@@ -127,19 +126,12 @@ document.addEventListener('DOMContentLoaded', () => {
       updateTimerDisplay();
     }
     
-    minutesInput.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        secondsInput.focus();
-        secondsInput.select();
-      }
+    inputContainer.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') submitTimerEdit();
     });
     
-    secondsInput.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        submitTimerEdit();
-      }
+    inputContainer.addEventListener('mousedown', function(e) {
+      if (e.target.tagName !== 'INPUT') e.preventDefault();
     });
     
     inputContainer.addEventListener('focusout', function(e) {

@@ -94,15 +94,19 @@ h1 {
 }
 
 #timer.editable {
+  position: relative;
+  user-select: none;
   cursor: pointer;
 }
 
 #timer.editable:hover::after {
-  content: " (double-click to edit)";
-  font-size: 0.3em;
+  content: "(click to edit)";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  font-size: 0.2em;
   opacity: 0.7;
-  display: block;
-  margin-top: -10px;
 }
 
 /* Minutes and seconds inputs shown while editing the timer */
