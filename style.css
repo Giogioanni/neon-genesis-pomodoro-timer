@@ -1,8 +1,9 @@
 @font-face {
   font-family: 'EPSON True Regular';
-  src: url('assets/NGEFont.TTF') format('truetype');
-  font-weight: medium;
+  src: url('assets/NGEFont.woff2') format('woff2');
+  font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 body {
@@ -13,17 +14,20 @@ body {
   text-align: center;
   background: url("assets/Loopinggif.gif") no-repeat center center fixed;
   background-size: cover;
-  height: 100vh;
+  background-color: #7970a3; /* Matches the gif, for any area it does not cover */
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow: hidden;
+  overflow-x: hidden;
   text-shadow: 0 0 3px rgba(255, 255, 255, 0.7);
 }
 
 #logo {
   display: block;
-  margin: 15px auto 0 auto;
+  /* Roomy on tall screens, tight on short ones */
+  margin: clamp(12px, calc((100vh - 620px) * 0.28), 130px) auto;
+  max-width: 90%;
   width: 350px;   /* Can adjust size as needed */
   height: auto;
 }
@@ -97,12 +101,52 @@ h1 {
   margin-top: -10px;
 }
 
-#timer[contenteditable="true"] {
+/* Minutes and seconds inputs shown while editing the timer */
+.timer-edit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  font-size: 5em;
+  font-weight: bold;
+}
+
+.timer-edit input {
+  width: 40%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
   border-bottom: 2px solid #0ff;
+  color: white;
+  font: inherit;
+  text-align: right;
+}
+
+/* Hide the up/down arrows */
+.timer-edit input {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.timer-edit input::-webkit-inner-spin-button,
+.timer-edit input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.timer-edit input:focus {
   outline: none;
+  border-bottom-color: white;
+}
+
+.timer-edit input:last-child {
+  text-align: left;
 }
 
 button {
+  font-family: inherit;
   padding: 15px 30px;
   margin: 10px;
   font-size: 1.2em;
@@ -188,9 +232,8 @@ button:hover {
 
 /* Signature style */
 .signature {
-  position: fixed;
-  bottom: 10px;
-  right: 10px;
+  align-self: flex-end;
+  margin: auto 10px 10px 10px; /* Sits at the bottom of the page */
   font-size: 0.8em;
   opacity: 0.8;
   z-index: 1000;
@@ -220,6 +263,7 @@ button:hover {
   to { transform: scale(1.2); }
 }
 
+/* Ensure the quote class properly uses the NGE font */
 .quote {
   font-family: 'Brush Script MT', cursive;
   font-size: 2.0em;
@@ -237,7 +281,7 @@ button:hover {
   font-size: 0.8em;
   display: inline-block;
   margin-top: 5px;
-  opacity: 1.00em;
+  opacity: 0.85;
 }
 
 @keyframes gentle-glow {
@@ -246,5 +290,40 @@ button:hover {
   }
   to {
     text-shadow: 0 0 8px white, 0 0 15px #7e74ad, 0 0 20px #7e74ad;
+  }
+}
+
+/* Short windows, like laptops */
+@media (max-height: 760px) {
+  .quote {
+    font-size: 1.5em;
+    margin: 5px auto;
+  }
+
+  .container {
+    padding: 20px 40px 40px;
+    margin: 15px auto;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .quote {
+    font-size: 1.4em;
+  }
+
+  .container {
+    box-sizing: border-box;
+    width: 90%;
+    padding: 20px 20px 70px;
+  }
+
+  #timer,
+  .timer-edit {
+    font-size: 4em;
+  }
+
+  .credits {
+    max-width: 60%;
   }
 }
